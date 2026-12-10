@@ -1,15 +1,6 @@
 # 🌍 Geospatial Sales Analysis
 
-
-<p align="center">
-  <img src="assets/project-overview.svg" alt="geospatial sales analysis project overview" width="100%">
-</p>
-
-
-<p align="center">
-  <img src="assets/project-overview.svg" alt="geospatial sales analysis project overview" width="100%">
-</p>
-
+![geospatial sales analysis project overview](https://raw.githubusercontent.com/chaituuu007/geospatial-sales-analysis/main/assets/project-overview.svg)
 > A data analytics project that analyzes regional sales, customer demand, revenue, and service capacity to identify high-potential underserved markets.
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
