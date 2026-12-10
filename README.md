@@ -190,13 +190,13 @@ geospatial-sales-analysis/
 ├── Spatial_Analysis_Report.pdf
 ├── geospatial_city_summary.csv
 └── india_geospatial_sales_analysis.html
-
+```
 
 ## How to explore the results
 
 This repository currently contains prepared analysis artifacts rather than a packaged Python application:
 
-- Open `india_geospatial_sales_analysis.html` in a browser to explore the interactive Folium map.
+- **[Open the interactive India geospatial map](india_geospatial_sales_analysis.html)** in a browser to explore the Folium markers and city-level popups.
 - Open `geospatial_city_summary.csv` in Excel, Python or another data tool to inspect city-level aggregates.
 - Read `Spatial_Analysis_Report.pdf` for the written analysis.
 
