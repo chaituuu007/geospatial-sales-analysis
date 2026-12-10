@@ -189,3 +189,26 @@ geospatial-sales-analysis/
 ├── Spatial_Analysis_Report.pdf
 ├── geospatial_city_summary.csv
 └── india_geospatial_sales_analysis.html
+
+
+## How to explore the results
+
+This repository currently contains prepared analysis artifacts rather than a packaged Python application:
+
+- Open `india_geospatial_sales_analysis.html` in a browser to explore the interactive Folium map.
+- Open `geospatial_city_summary.csv` in Excel, Python or another data tool to inspect city-level aggregates.
+- Read `Spatial_Analysis_Report.pdf` for the written analysis.
+
+No runtime command is provided because the repository does not currently include the source notebook or Python script used to generate these artifacts. To make the analysis reproducible, add the original source notebook/script and a dependency file in a future update.
+
+## Interpretation and limitations
+
+The dataset is synthetic. The listed city rankings, revenue values and opportunity scores are generated from that sample and are not verified market intelligence. The opportunity score is a project-defined prioritization metric, not a validated prediction model.
+
+## Reproducibility checklist
+
+- [ ] Add source notebook or Python script.
+- [ ] Add the original input dataset and a data dictionary, if licensing permits.
+- [ ] Document the exact opportunity-score formula and any weights.
+- [ ] Record package versions in `requirements.txt`.
+- [ ] Include a screenshot of the interactive map.
