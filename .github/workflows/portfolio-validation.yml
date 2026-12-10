@@ -1,4 +1,4 @@
-name: Artifact validation
+name: Geospatial project validation
 on:
   push:
   pull_request:
@@ -8,23 +8,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate HTML and CSV artifacts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate map, city data and report
         run: |
-          test -s india_geospatial_sales_analysis.html
-          test -s geospatial_city_summary.csv
-          test -s Spatial_Analysis_Report.pdf
           python - <<'PY'
           import csv
           from html.parser import HTMLParser
+          from pathlib import Path
+
+          html_path = Path("india_geospatial_sales_analysis.html")
+          csv_path = Path("geospatial_city_summary.csv")
+          pdf_path = Path("Spatial_Analysis_Report.pdf")
+          for path in (html_path, csv_path, pdf_path):
+              assert path.is_file() and path.stat().st_size > 0, f"Missing or empty: {path}"
+
           class CheckHTML(HTMLParser):
               pass
-          with open("india_geospatial_sales_analysis.html", encoding="utf-8") as f:
-              CheckHTML().feed(f.read())
-          with open("geospatial_city_summary.csv", newline="", encoding="utf-8") as f:
-              rows = list(csv.DictReader(f))
+
+          html = html_path.read_text(encoding="utf-8")
+          CheckHTML().feed(html)
+          assert "leaflet" in html.lower(), "Leaflet map assets not found"
+
+          with csv_path.open(encoding="utf-8", newline="") as f:
+              reader = csv.DictReader(f)
+              required = {"City", "State", "Latitude", "Longitude", "Revenue", "OpportunityScore"}
+              assert required.issubset(reader.fieldnames or []), "Missing required CSV columns"
+              rows = list(reader)
           assert rows, "CSV has no data rows"
           for row in rows:
-              assert float(row["Latitude"]) and float(row["Longitude"])
-              assert float(row["Revenue"]) >= 0
-          print(f"Validated HTML and {len(rows)} geospatial rows.")
+              lat, lon = float(row["Latitude"]), float(row["Longitude"])
+              assert -90 <= lat <= 90 and -180 <= lon <= 180, "Invalid coordinates"
+              assert float(row["Revenue"]) >= 0, "Negative revenue"
+
+          assert pdf_path.read_bytes().startswith(b"%PDF-"), "Invalid PDF signature"
+          print(f"Validated interactive map, {len(rows)} city rows and PDF report.")
           PY
